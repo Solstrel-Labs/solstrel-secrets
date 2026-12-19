@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "solstrel-secrets"
+version = "1.0.0"
+description = "Fast, zero-PyTorch CPU secret-leak triage for GitHub Actions, Gitleaks/TruffleHog reports, and PR diffs (11-84 MB ONNX)."
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.9"
+authors = [{ name = "Solstrel Labs" }]
+keywords = ["secrets-detection", "gitleaks", "devsecops", "github-actions", "onnx", "sarif", "appsec"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Information Technology",
+    "Topic :: Security",
+    "Programming Language :: Python :: 3",
+]
+dependencies = [
+    "onnxruntime>=1.17.0",
+    "tokenizers>=0.19.0",
+    "numpy>=1.24.0",
+    "huggingface_hub>=0.24.0",
+]
+
+[project.scripts]
+solstrel-secrets = "solstrel_secrets.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/Solstrel-Labs/solstrel-secrets"
+Repository = "https://github.com/Solstrel-Labs/solstrel-secrets"
+Issues = "https://github.com/Solstrel-Labs/solstrel-secrets/issues"
+
+[tool.setuptools.packages.find]
+include = ["solstrel_secrets*"]
