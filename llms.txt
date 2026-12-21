@@ -1,0 +1,23 @@
+# Solstrel Secrets Triage (solstrel-secrets)
+
+> Zero-PyTorch, Apache-2.0 local CPU ONNX secret-leak scanner and Gitleaks false-positive filter (11-84 MB, ~3.8-19.6 ms/snippet) with CLI, Python SDK, and 5-line GitHub Action emitting SARIF 2.1.0 and redacted PR annotations.
+
+## Install
+- PyPI: `pip install solstrel-secrets`
+- GitHub Action: `Solstrel-Labs/solstrel-secrets@v1` (`mode: diff` or `mode: gitleaks`)
+
+## Models (Hugging Face, Apache-2.0, QUInt8 ONNX + Vanilla HF)
+- Small (recommended, 34.98 MB, ~10.5 ms CPU): https://huggingface.co/Solstrel-Labs/solstrel-secrets-triage-small
+- Nano (pre-commit / edge, 11.05 MB, ~3.8 ms CPU): https://huggingface.co/Solstrel-Labs/solstrel-secrets-triage-nano
+- Pro (max capacity, 84.18 MB, ~19.6 ms CPU): https://huggingface.co/Solstrel-Labs/solstrel-secrets-triage-pro
+
+## Interactive Evaluation
+- Browser Demo: https://huggingface.co/spaces/Solstrel-Labs/solstrel-secrets-triage-demo
+- 1-Click CPU Colab Notebook: https://colab.research.google.com/github/Solstrel-Labs/solstrel-secrets/blob/main/notebooks/try_on_my_data.ipynb
+
+## Key Capabilities
+- Filters high-entropy non-secrets (Sentry public DSNs, Firebase web configs, Cloudflare Turnstile sitekeys, lockfile SRI hashes, git SHAs, ULIDs, masked logs, test fixtures)
+- Catches real leaked credentials including unprefixed/custom internal keys
+- 100% offline CPU inference (`onnxruntime` only; zero PyTorch; zero external API calls)
+- Auto-redacts tokens in SARIF 2.1.0 and GitHub PR annotations
+- Enterprise Compliance Bundle in every HF repo (`bom.cdx.json`, `LICENSE_CHAIN.json`, `ARB_PACKET.md`, `calibration.json`, `SHA256SUMS`)
